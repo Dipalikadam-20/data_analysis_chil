@@ -1,0 +1,75 @@
+Health Data Analysis Report
+============================
+Rows: 569
+Columns: 32
+Missing values: 0
+Duplicate rows: 0
+Missing values by column: none
+Duplicate IDs: 0
+
+Diagnosis counts:
+- Benign (B): 357
+- Malignant (M): 212
+
+Generated charts:
+- diagnosis_distribution.png
+- radius_mean_histogram.png
+- top_feature_differences.png
+- correlation_heatmap.png
+- correlation_assumption_scatterplots.png
+- kmeans_clusters.png
+- kmeans_silhouette_scores.png
+- radius_mean_by_diagnosis_boxplot.png
+- area_mean_regression_diagnostics.png
+- regression_model_comparison.csv (5-fold cross-validation)
+
+K-means clustering:
+- Uses scaled numeric measurements, excluding ID and diagnosis.
+- Chosen clusters: 2 (best silhouette score among k=2 to 8: 0.343)
+- Cluster sizes: 375, 194
+- kmeans_clusters.png shows a two-dimensional PCA view; clustering itself used all numeric measurements.
+- Compare candidate cluster counts in kmeans_silhouette_scores.png; higher silhouette scores indicate better separation.
+- Stability checks (adjusted Rand index; 1 means matching groups, around 0 means chance-level agreement; negative scores are possible):
+  - Different starts: mean 0.986, lowest 0.965
+  - Different 80% samples: mean 0.950, lowest 0.875
+  - Mean-only features: 0.816
+  - Alternative hierarchical clustering: 0.810
+
+Strongest Pearson correlations between numeric measurements:
+- radius_mean and perimeter_mean: r = 0.998
+- radius_worst and perimeter_worst: r = 0.994
+- radius_mean and area_mean: r = 0.987
+- perimeter_mean and area_mean: r = 0.987
+- radius_worst and area_worst: r = 0.984
+- perimeter_worst and area_worst: r = 0.978
+- radius_standard_error and perimeter_standard_error: r = 0.973
+- perimeter_mean and perimeter_worst: r = 0.970
+- radius_mean and radius_worst: r = 0.970
+- perimeter_mean and radius_worst: r = 0.969
+
+Correlation is not the same as cause and effect. Pearson correlation measures linear association, but it does not show that one measurement causes another. Shared underlying factors or confounding variables can make measurements move together, and the direction of influence may not be clear. Establishing causation requires appropriate study design and additional evidence.
+
+Assumption checks:
+- correlation_assumption_scatterplots.png helps spot nonlinear patterns and influential points in the strongest Pearson pairs.
+- radius_mean_by_diagnosis_boxplot.png shows group spread and outliers for the Welch comparison; Welch's test does not require equal group variances.
+- For numeric targets, the regression diagnostics show residual patterns, spread, and a normal Q-Q plot. Look for curves, funnels, or large deviations from the Q-Q line.
+- These plots cannot verify independent observations. Confirm from the sampling process that rows are independent; if observations share a person or source, use a grouped split.
+- If using logistic regression, these plots do not check linearity of the log-odds; inspect feature effects and probability calibration separately.
+
+Group comparison:
+- Measurement: radius_mean
+- Groups: diagnosis
+- Test: Welch's independent-samples t-test
+- B: n = 357, mean = 12.1465, SD = 1.7805
+- M: n = 212, mean = 17.4628, SD = 3.2040
+- t(289.71) = -22.2088
+- p-value = 1.68446e-64
+- Interpretation: under the null hypothesis that the groups have equal means, this is the probability of getting a result at least this extreme. A small p-value is evidence against equal means; it is not the probability that the null hypothesis is true.
+- A p-value does not measure how large or important a difference is, prove what caused it, or account for study-design problems. The two-group test uses Welch's method (which does not assume equal variances); one-way ANOVA assumes independent observations and similar within-group variances.
+
+Generated data:
+- measurement_summary.csv
+- top_feature_differences.csv
+- strongest_correlations.csv
+- prediction_report.txt
+- regression_model_comparison.csv

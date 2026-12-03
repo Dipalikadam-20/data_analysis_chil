@@ -1,0 +1,16 @@
+Target: area_mean (numeric)
+Model: linear regression
+Split: 80% training / 20% test; random_state=42
+Training rows: 455
+Test rows: 114
+Predictor columns (29): radius_mean, texture_mean, perimeter_mean, smoothness_mean, compactness_mean, concavity_mean, concave_points_mean, symmetry_mean, fractal_dimension_mean, radius_standard_error, texture_standard_error, perimeter_standard_error, area_standard_error, smoothness_standard_error, compactness_standard_error, concavity_standard_error, concave_points_standard_error, symmetry_standard_error, fractal_dimension_standard_error, radius_worst, texture_worst, perimeter_worst, area_worst, smoothness_worst, compactness_worst, concavity_worst, concave_points_worst, symmetry_worst, fractal_dimension_worst
+Test R-squared: 0.9958
+Test mean absolute error (typical absolute error): 13.8885 area_mean units
+Diagnostic plot: area_mean_regression_diagnostics.png
+Model comparison using 5-fold cross-validation (mean +/- standard deviation):
+- Linear regression (all measurements): R-squared 0.9939 +/- 0.0050; mean absolute error 15.05 +/- 1.90
+- Linear regression (5 size measurements): R-squared 0.9942 +/- 0.0014; mean absolute error 16.89 +/- 1.10
+- Ridge regression (all measurements): R-squared 0.9941 +/- 0.0044; mean absolute error 15.08 +/- 1.65
+- Random forest (all measurements): R-squared 0.9887 +/- 0.0172; mean absolute error 11.24 +/- 4.45
+Model comparison table: regression_model_comparison.csv
+Limitations: cross-validation reuses this dataset and is not external validation. Strongly related predictors may make individual coefficients hard to interpret; R-squared does not establish causation.
